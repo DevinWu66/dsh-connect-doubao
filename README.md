@@ -27,14 +27,29 @@
 
 ## 安装
 
+两种方式，选一种。
+
+**方式一：下载发行版（不需要 git）**
+
+到 [Releases](https://github.com/DevinWu66/dsh-connect-doubao/releases/latest) 下载 `dsh-connect-doubao-v0.1.0.tar.gz`，解压后进入目录：
+
 ```bash
-# 从仓库根目录
 node scripts/install-to-profile.cjs
 ```
 
-它会做三件事：复制到 `~/.dsh/profiles/<profile>/.local-packages/dsh-connect-doubao`、junction 进 profile 的 `node_modules`、把包名写进 `dsh.profile.bundles`。完成后重启 DeepSeek Harness。
+**方式二：从仓库克隆**
 
-登录：设置 → 豆包 → 账号 → 扫码登录。会拉起一个真实浏览器窗口，扫码后自动取回 cookie 并用 DPAPI 密封。
+```bash
+git clone https://github.com/DevinWu66/dsh-connect-doubao.git
+cd dsh-connect-doubao
+node scripts/install-to-profile.cjs
+```
+
+安装脚本做三件事：复制到 `~/.dsh/profiles/<profile>/.local-packages/dsh-connect-doubao`、junction 进 profile 的 `node_modules`、把包名写进 `dsh.profile.bundles`。完成后重启 DeepSeek Harness。
+
+登录：设置 → 豆包 → 账号 → 扫码登录。会拉起一个真实浏览器窗口，扫码后自动取回 cookie 并用 Windows DPAPI 密封到 `~/.dsh`。
+
+依赖：Node 22.19+ 或 24+；`puppeteer-core` 可选（缺它时页面签名不可用，插件会在面板上说明）。
 
 ## 命令行
 
