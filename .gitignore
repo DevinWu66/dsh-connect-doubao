@@ -1,0 +1,18 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Runtime artefacts the plugin writes into the user profile, never into the repo.
+*.dpapi
+doubao-credentials*
+doubao-browser-fingerprint.json
+doubao-vault/
+doubao-settings.json
+dsh-connect-doubao.catalog.json
+
+# Local scratch used while developing.
+_*.cjs
+_*.mjs
+_*.txt
+_*.json
