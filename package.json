@@ -1,6 +1,6 @@
 {
   "name": "dsh-connect-doubao",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "DSH Connect Doubao",
   "description": "把豆包（doubao.com）账号接入 DeepSeek Harness：复用浏览器登录态，按豆包菜单自动发现模型，直接消耗豆包额度。",
   "type": "module",
