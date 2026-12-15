@@ -67,7 +67,8 @@ for (const tab of ['account', 'models', 'capability', 'diagnostic']) {
 // registers its effect. Only after that effect runs does a second walk see
 // data — a single walk would always render the loading state and look broken.
 const pill = regs.find((r) => r.s.name === 'conversation.input.right').c
-const pillProps = { t: (k, p2) => (p2 ? k + JSON.stringify(p2) : k), useProjection: () => ({ next: { provider: 'doubao', model: '5' } }) }
+// DSH 0.3 projection shape: { lastUsed, pending }. Pending outranks lastUsed.
+const pillProps = { t: (k, p2) => (p2 ? k + JSON.stringify(p2) : k), useProjection: () => ({ lastUsed: null, pending: { provider: 'doubao', model: '5' } }) }
 cursor = 0
 state.length = 0
 let pillTree
@@ -83,7 +84,7 @@ if (pillOut.length === 0) { console.log('FAIL pill rendered nothing'); failed +=
 // The label must show the live rate while a turn streams.
 if (!pillText.some((x) => String(x).includes('46.2'))) { console.log('FAIL live rate not shown'); failed += 1 } else { console.log('PASS live rate shown') }
 cursor = 0
-const otherTree = pill({ t: (k) => k, useProjection: () => ({ next: { provider: 'deepseek' } }) })
+const otherTree = pill({ t: (k) => k, useProjection: () => ({ lastUsed: { provider: 'deepseek' }, pending: null }) })
 console.log('pill other provider', otherTree === null ? 'null (correct)' : 'rendered (wrong)')
 if (otherTree !== null) failed += 1
 console.log('failed', failed)

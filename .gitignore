@@ -16,3 +16,5 @@ _*.cjs
 _*.mjs
 _*.txt
 _*.json
+_*.jsonl
+%SystemDrive%/
